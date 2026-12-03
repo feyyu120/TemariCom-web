@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import Link from "next/link";
 import BrandLogo from "@/components/shared/BrandLogo";
 import FeatureIcon, {
@@ -15,13 +16,13 @@ const features: {
     icon: "learning",
     title: "Learning Resources",
     description:
-      "Access learning materials, study updates, and useful academic resources in one place.",
+      "Find university learning materials, course notes, and study resources to support your coursework.",
   },
   {
     icon: "tutors",
     title: "Find Tutors",
     description:
-      "Connect with fellow students and discover academic support when you need it.",
+      "Discover Ethiopian tutors and connect with campus tutors for one-on-one academic support.",
   },
   {
     icon: "campus",
@@ -33,25 +34,25 @@ const features: {
     icon: "opportunities",
     title: "Opportunities",
     description:
-      "Explore scholarships, internships, events, and opportunities for students.",
+      "Explore scholarships, internships, campus events, and opportunities for Ethiopian university students.",
   },
   {
     icon: "community",
     title: "Student Community",
     description:
-      "Stay connected and share useful information with your university community.",
+      "Connect with Ethiopian students and share advice, updates, and useful information with your campus community.",
   },
   {
     icon: "lost-found",
     title: "Lost & Found",
     description:
-      "Help students find lost belongings and share information about found items.",
+      "Post or search for lost and found items on campus to help reunite students with their belongings.",
   },
   {
     icon: "marketplace",
     title: "Marketplace",
     description:
-      "Buy, sell, and exchange useful goods and services with your campus community.",
+      "Buy and sell campus items, from textbooks to everyday essentials, in a student marketplace for Ethiopian universities.",
   },
 ];
 
@@ -78,20 +79,33 @@ export default function Home() {
 
       <section
         id="home"
-        className="relative flex min-h-[450px] items-center bg-cover bg-center px-6 py-16 md:px-16 md:py-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(0,0,0,0.92), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85')",
-        }}
+        className="relative isolate flex min-h-[450px] items-center overflow-hidden px-6 py-16 md:px-16 md:py-20"
       >
-        <div className="max-w-2xl text-white">
+        <Image
+          src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85"
+          alt="University students studying together on campus"
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgba(0,0,0,0.92), rgba(0,0,0,0.45))",
+          }}
+        />
+        <div className="relative z-10 max-w-2xl text-white">
           <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">
             Everything a student needs, all in one place.
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-8 text-gray-200">
-            Discover university resources, connect with students, find
-            opportunities, and make your campus life easier with TemariCom.
+            TemariCom helps Ethiopian university students find campus tutors,
+            access learning materials, explore opportunities, connect with
+            fellow students, and buy or sell items in the student marketplace.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
