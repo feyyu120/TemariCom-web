@@ -1,5 +1,12 @@
 
 import Link from "next/link";
+import type { Metadata } from "next";
+import BrandLogo from "@/components/shared/BrandLogo";
+
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  description: "Read the terms and conditions for using TemariCom.",
+};
 
 const sections = [
   {
@@ -40,7 +47,7 @@ const sections = [
   {
     title: "8. Contact Information",
     content:
-      "For questions about these terms, contact the TemariCom team at [Add official contact email].",
+      "For questions about these terms, contact the TemariCom team at contact@temaricom.tech.",
   },
 ];
 
@@ -48,9 +55,7 @@ export default function TermsPage() {
   return (
     <main className="min-h-screen bg-gray-50 text-black">
       <nav className="flex items-center justify-between bg-white px-6 py-5 shadow-sm md:px-16">
-        <Link href="/" className="text-2xl font-extrabold text-black">
-          TemariCom<span className="text-gray-400">.</span>
-        </Link>
+        <BrandLogo />
 
         <Link href="/" className="font-medium text-gray-600 hover:text-black">
           Back to Home

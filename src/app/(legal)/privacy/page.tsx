@@ -1,5 +1,12 @@
 
 import Link from "next/link";
+import type { Metadata } from "next";
+import BrandLogo from "@/components/shared/BrandLogo";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "Read the TemariCom privacy policy.",
+};
 
 const sections = [
   {
@@ -35,7 +42,7 @@ const sections = [
   {
     title: "7. Contact Us",
     content:
-      "For privacy questions or requests, contact the TemariCom team at [Add official contact email].",
+      "For privacy questions or requests, contact the TemariCom team at contact@temaricom.tech.",
   },
 ];
 
@@ -43,9 +50,7 @@ export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-gray-50 text-black">
       <nav className="flex items-center justify-between bg-white px-6 py-5 shadow-sm md:px-16">
-        <Link href="/" className="text-2xl font-extrabold text-black">
-          TemariCom<span className="text-gray-400">.</span>
-        </Link>
+        <BrandLogo />
 
         <Link href="/" className="font-medium text-gray-600 hover:text-black">
           Back to Home
@@ -69,7 +74,7 @@ export default function PrivacyPage() {
       <article className="mx-auto max-w-4xl px-6 py-14">
         <div className="mb-8 rounded-xl border border-gray-300 bg-gray-100 p-5 text-sm leading-6 text-gray-800">
           <strong>Draft notice:</strong> This is a starting template, not a
-          finalized legal policy. Confirm TemariCom's actual data practices
+          finalized legal policy. Confirm TemariCom&apos;s actual data practices
           and replace all placeholders before publishing.
         </div>
 

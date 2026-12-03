@@ -3,12 +3,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import BrandLogo from "@/components/shared/BrandLogo";
 
 const links = [
   { name: "Home", href: "/" },
   { name: "Features", href: "/#features" },
-  { name: "About", href: "/#about" },
-  { name: "Contact", href: "/#contact" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "mailto:contact@temaricom.tech" },
 ];
 
 export default function Navbar() {
@@ -18,13 +19,7 @@ export default function Navbar() {
     <nav className="fixed left-0 top-0 z-50 w-full border-b border-gray-200 bg-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
-        <Link
-          href="/"
-          onClick={() => setMenuOpen(false)}
-          className="text-2xl font-extrabold tracking-tight text-black"
-        >
-          TemariCom<span className="text-gray-400">.</span>
-        </Link>
+        <BrandLogo onClick={() => setMenuOpen(false)} />
 
         <div className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
