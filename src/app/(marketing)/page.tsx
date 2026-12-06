@@ -6,6 +6,8 @@ import FeatureIcon, {
   type FeatureIconName,
 } from "@/components/marketing/FeatureIcon";
 import StoreBadges from "@/components/marketing/StoreBadges";
+import Reveal from "@/components/shared/Reveal";
+import { colors } from "@/config/colors";
 
 const features: {
   icon: FeatureIconName;
@@ -58,8 +60,14 @@ const features: {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-black">
-      <nav className="flex items-center justify-between px-6 py-5 md:px-16">
+    <main
+      className="min-h-screen"
+      style={{ backgroundColor: colors.white, color: colors.black }}
+    >
+      <nav
+        className="flex items-center justify-between px-6 py-5 md:px-16"
+        style={{ backgroundColor: colors.white }}
+      >
         <BrandLogo />
 
         <div className="hidden items-center gap-8 md:flex">
@@ -71,7 +79,8 @@ export default function Home() {
 
         <a
           href="#features"
-          className="rounded-full bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-800"
+          style={{ backgroundColor: colors.black, color: colors.white }}
+          className="rounded-full px-5 py-3 text-sm font-semibold transition hover:bg-gray-800"
         >
           Get Started
         </a>
@@ -93,85 +102,74 @@ export default function Home() {
           aria-hidden="true"
           className="absolute inset-0"
           style={{
-            backgroundImage:
-              "linear-gradient(90deg, rgba(0,0,0,0.92), rgba(0,0,0,0.45))",
+            backgroundImage: `linear-gradient(90deg, ${colors.overlay.start}, ${colors.overlay.end})`,
           }}
         />
-        <div className="relative z-10 max-w-2xl text-white">
-          <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">
+        <div
+          className="relative z-10 max-w-2xl"
+          style={{ color: colors.white }}
+        >
+          <h1 className="animate-fade-up text-4xl font-extrabold leading-tight md:text-6xl">
             Everything a student needs, all in one place.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-8 text-gray-200">
+          <p
+            className="animate-fade-up mt-6 max-w-xl text-lg leading-8"
+            style={{ color: colors.gray[200], animationDelay: "100ms" }}
+          >
             TemariCom helps Ethiopian university students find campus tutors,
             access learning materials, explore opportunities, connect with
             fellow students, and buy or sell items in the student marketplace.
           </p>
 
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div
+            className="animate-fade-up mt-9 flex flex-wrap items-center gap-4"
+            style={{ animationDelay: "200ms" }}
+          >
             <a
               href="#features"
-              className="rounded-full bg-white px-7 py-4 font-bold text-black transition hover:bg-gray-200"
+              style={{ backgroundColor: colors.white, color: colors.black }}
+              className="inline-flex h-[56px] items-center justify-center rounded-full px-7 font-bold transition hover:bg-gray-200"
             >
               Explore Features
             </a>
 
-            <Link
-              href="/about"
-              className="rounded-full border border-white px-7 py-4 font-bold text-white transition hover:bg-white hover:text-black"
-            >
-              Learn More
-            </Link>
+            <StoreBadges />
           </div>
         </div>
       </section>
 
       <section id="features" className="px-6 py-24 md:px-16">
-        <div className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-3xl text-center">
           <p className="font-bold uppercase tracking-widest text-gray-500">
             What We Offer
           </p>
 
-          <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">
             Everything you need for campus life
           </h2>
-
-        </div>
+        </Reveal>
 
         <div className="mx-auto mt-14 grid max-w-6xl gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <article
+          {features.map((feature, index) => (
+            <Reveal
               key={feature.title}
-              className="rounded-2xl border border-gray-200 bg-white p-8 transition hover:-translate-y-1 hover:shadow-xl"
+              delay={(index % 3) * 80}
+              className="h-full"
             >
-              <FeatureIcon name={feature.icon} />
+              <article className="h-full rounded-2xl border border-gray-200 bg-white p-8 transition hover:-translate-y-1 hover:shadow-xl">
+                <FeatureIcon name={feature.icon} />
 
-              <h3 className="mt-5 text-xl font-bold">
-                {feature.title}
-              </h3>
+                <h3 className="mt-5 text-xl font-bold">
+                  {feature.title}
+                </h3>
 
-              <p className="mt-3 leading-7 text-gray-600">
-                {feature.description}
-              </p>
-            </article>
+                <p className="mt-3 leading-7 text-gray-600">
+                  {feature.description}
+                </p>
+              </article>
+            </Reveal>
           ))}
-        </div>
-      </section>
-
-      <section className="bg-slate-50 px-6 py-16 md:px-16">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 md:flex-row">
-          <div className="max-w-2xl text-center md:text-left">
-            <p className="font-bold uppercase tracking-widest text-sky-800">
-              Mobile App
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">
-              Take TemariCom with you
-            </h2>
-            <p className="mt-4 leading-7 text-gray-600">
-              The TemariCom app is coming soon to Android and iOS.
-            </p>
-          </div>
-          <StoreBadges />
         </div>
       </section>
 

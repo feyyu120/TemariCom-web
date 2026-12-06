@@ -67,7 +67,7 @@ export default function TermsPage() {
           TemariCom
         </p>
 
-        <h1 className="mt-3 text-4xl font-extrabold">
+        <h1 className="animate-fade-up mt-3 text-4xl font-extrabold">
           Terms & Conditions
         </h1>
 

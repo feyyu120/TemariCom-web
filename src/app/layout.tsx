@@ -1,6 +1,37 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import { Carlito } from "next/font/google";
+import { colors } from "@/config/colors";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
+
+const carlito = Carlito({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-carlito",
+});
+
+const colorVars = {
+  "--color-black": colors.black,
+  "--color-white": colors.white,
+  "--color-sky-50": colors.sky[50],
+  "--color-sky-800": colors.sky[800],
+  "--color-sky-900": colors.sky[900],
+  "--color-slate-50": colors.slate[50],
+  "--color-slate-100": colors.slate[100],
+  "--color-slate-300": colors.slate[300],
+  "--color-slate-500": colors.slate[500],
+  "--color-gray-50": colors.gray[50],
+  "--color-gray-100": colors.gray[100],
+  "--color-gray-200": colors.gray[200],
+  "--color-gray-300": colors.gray[300],
+  "--color-gray-400": colors.gray[400],
+  "--color-gray-500": colors.gray[500],
+  "--color-gray-600": colors.gray[600],
+  "--color-gray-700": colors.gray[700],
+  "--color-gray-800": colors.gray[800],
+} as CSSProperties;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -61,8 +92,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
+    <html lang="en" className={`${carlito.variable} h-full antialiased`} style={colorVars}>
+      <body className="min-h-full flex flex-col font-sans">
         {children}
         <script
           type="application/ld+json"
