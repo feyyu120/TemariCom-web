@@ -60,8 +60,8 @@ const features: {
 
 export default function Home() {
   return (
-    <main
-      className="min-h-screen"
+   <main
+  className="min-h-screen animate-page-enter"
       style={{ backgroundColor: colors.white, color: colors.black }}
     >
       <nav
@@ -173,70 +173,91 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="bg-slate-100 px-6 py-10 md:px-12 lg:px-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <BrandLogo className="text-xl" />
-              <p className="mt-5 max-w-xs text-sm leading-6 text-gray-600">
-                Connecting students with university resources, opportunities,
-                and their campus community.
-              </p>
-            </div>
+    
+<footer className="bg-slate-100 px-6 py-10 md:px-12 lg:px-16">
+  <div className="mx-auto max-w-7xl">
 
-            <div>
-              <h2 className="text-lg font-bold text-sky-900">Quick Links</h2>
-              <ul className="mt-4 space-y-2 text-sm text-gray-600">
-                <li><a href="#home" className="hover:text-sky-800">Home</a></li>
-                <li><a href="#features" className="hover:text-sky-800">Features</a></li>
-                <li><Link href="/about" className="hover:text-sky-800">About Us</Link></li>
-                <li><a href="#contact" className="hover:text-sky-800">Contact</a></li>
-              </ul>
-            </div>
+    {/* Four horizontal footer sections */}
+    <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
 
-            <div>
-              <h2 className="text-lg font-bold text-sky-900">Support</h2>
-              <ul className="mt-4 space-y-2 text-sm text-gray-600">
-                <li>
-                  <Link href="/privacy" className="hover:text-sky-800">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/terms" className="hover:text-sky-800">
-                    Terms & Conditions
-                  </Link>
-                </li>
-                <li>
-                  <a
-                    href="mailto:contact@temaricom.tech"
-                    className="hover:text-sky-800"
-                  >
-                    Contact Support
-                  </a>
-                </li>
-              </ul>
-            </div>
+      {/* Logo */}
+      <div>
+        <BrandLogo className="text-xl" />
+        <p className="mt-5 max-w-xs text-sm leading-6 text-gray-600">
+          Connecting students with university resources, opportunities,
+          and their campus community.
+        </p>
+      </div>
 
-            <div id="contact">
-              <h2 className="text-lg font-bold text-sky-900">Contact Us</h2>
-              <p className="mt-4 text-sm leading-6 text-gray-600">
-                Questions or feedback? Get in touch with the TemariCom team.
-              </p>
-              <a
-                href="mailto:contact@temaricom.tech"
-                className="mt-2 inline-block text-sm font-semibold text-sky-800 hover:underline"
-              >
-                contact@temaricom.tech
-              </a>
-            </div>
-          </div>
+      {/* Quick Links */}
+      <div>
+        <h2 className="text-lg font-bold text-sky-900">Quick Links</h2>
+        <ul className="mt-4 space-y-2 text-sm text-gray-600">
+          <li><a href="#home" className="hover:text-sky-800">Home</a></li>
+          <li><a href="#features" className="hover:text-sky-800">Features</a></li>
+          <li><Link href="/about" className="hover:text-sky-800">About Us</Link></li>
+          <li><a href="#contact" className="hover:text-sky-800">Contact</a></li>
+        </ul>
+      </div>
 
-          <div className="mt-10 border-t border-slate-300 pt-6 text-sm text-gray-500">
-            © 2026 TemariCom. All rights reserved.
-          </div>
-        </div>
-      </footer>
-    </main>
+      {/* Support */}
+      <div>
+        <h2 className="text-lg font-bold text-sky-900">Support</h2>
+        <ul className="mt-4 space-y-2 text-sm text-gray-600">
+          <li>
+            <Link href="/privacy" className="hover:text-sky-800">
+              Privacy Policy
+            </Link>
+          </li>
+          <li>
+            <Link href="/terms" className="hover:text-sky-800">
+              Terms & Conditions
+            </Link>
+          </li>
+          <li>
+            <a href="mailto:contact@temaricom.tech" className="hover:text-sky-800">
+              Contact Support
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {/* Contact Us */}
+      <div id="contact">
+        <h2 className="text-lg font-bold text-sky-900">Contact Us</h2>
+        <p className="mt-4 text-sm leading-6 text-gray-600">
+          Questions or feedback? Get in touch with the TemariCom team.
+        </p>
+        <a
+          href="mailto:contact@temaricom.tech"
+          className="mt-2 inline-block text-sm font-semibold text-sky-800 hover:underline"
+        >
+          contact@temaricom.tech
+        </a>
+      </div>
+
+    </div>
+
+    {/* Bottom footer */}
+    <div className="mt-10 border-t border-slate-300 pt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <p className="text-sm text-gray-500">
+        © 2026 TemariCom. All rights reserved.
+      </p>
+
+      <div className="flex flex-col items-start gap-2 sm:items-end text-sm">
+        <Link href="/privacy" className="text-gray-600 hover:text-sky-800">
+          Privacy Policy
+        </Link>
+        <Link href="/terms" className="text-gray-600 hover:text-sky-800">
+          Terms & Conditions
+        </Link>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+</main>
   );
 }
+
